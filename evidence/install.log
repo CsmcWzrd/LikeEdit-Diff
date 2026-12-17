@@ -1,0 +1,24 @@
+$ /workspace/scratch/94f46aa1ead7/tool-deps/cmake/data/bin/cmake --install /workspace/scratch/94f46aa1ead7/history-release --prefix /workspace/scratch/94f46aa1ead7/history-install
+-- Install configuration: "Release"
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/bin/likeedit
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/libexec/likeedit/history_window.py
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/README.md
+-- Up-to-date: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/PORTING.md
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/VALIDATION.md
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/history
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/history/README-1.2.0.md
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/history/PROVENANCE-1.2.0.md
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/history/README-1.1.0.md
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/history/VALIDATION-1.2.0.md
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/history/PORTING-1.1.0.md
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/history/BUILD_VERIFICATION-1.1.0.md
+-- Installing: /workspace/scratch/94f46aa1ead7/history-install/share/doc/LikeEdit/PROVENANCE.md
+
+EXIT 0
+
+PASS: staged sibling helper matches source.
+PASS: installed libexec helper matches source.
+PASS: installed executable discovers libexec helper, invokes real bundled helper, and falls back when DISPLAY is absent.
+PASS: Enter in fallback opens existing file in new tab2; normal exit restores terminal.
+This was a headless installed-package check, not live GUI interaction.

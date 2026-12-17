@@ -1,0 +1,143 @@
+LikeEdit 1.3.0 GUI helper bridge validation
+UTC timestamp: 2026-12-14T11:09:28.472897+00:00
+Scope: actual C launcher -> Python test helper -> CRC32 snapshot parser -> binary selection response.
+This does NOT execute Tk controls or the native Windows history window.
+No graphical display was available. Xorg dummy startup could not create sockets (host AF_UNIX EPERM). No bypass was attempted.
+
+Exact C harness source:
+#include "history_window.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+int main(int argc,char **argv) {
+    LE_History h={0};char error[512]={0};size_t selected=SIZE_MAX;
+    if(argc<2)return 3;
+    if(le_history_insert(&h,argv[1],1,error,sizeof(error))) {puts(error);return 3;}
+    if(argc>2 && le_history_insert(&h,argv[2],2,error,sizeof(error))) {puts(error);le_history_free(&h);return 3;}
+    int result=le_history_window(&h,argv[0],&selected,error,sizeof(error));
+    printf("%d %zu %s\n",result,selected,error);
+    le_history_free(&h);return 0;
+}
+
+
+Exact Python response-test helper source:
+import importlib.util,sys,os,struct,stat
+spec=importlib.util.spec_from_file_location('testhistory',os.environ['HISTORY_REAL_HELPER'])
+module=importlib.util.module_from_spec(spec);sys.modules[spec.name]=module;spec.loader.exec_module(module)
+entries=module.read_snapshot(sys.argv[1])
+assert len(entries)==2
+assert stat.S_IMODE(os.stat(sys.argv[1]).st_mode)==0o600
+mode=os.environ['HISTORY_TEST_REPLY']
+if mode=='selected':sys.stdout.buffer.write(struct.pack('<I',2))
+elif mode=='cancel':sys.stdout.buffer.write(struct.pack('<I',0))
+elif mode=='range':sys.stdout.buffer.write(struct.pack('<I',3))
+elif mode=='short':sys.stdout.buffer.write(b'X')
+elif mode=='extra':sys.stdout.buffer.write(struct.pack('<I',1)+b'X')
+elif mode=='noise':
+ sys.stderr.write('diagnostic '*10000)
+ sys.stdout.buffer.write(struct.pack('<I',1))
+elif mode=='failure':sys.stderr.write('expected failure\n');sys.exit(2)
+
+
+Compile argv (JSON; no shell): ["gcc", "-std=c11", "-Wall", "-Wextra", "-Wpedantic", "-Werror", "-Iinclude", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness.c", "src/history_window.c", "src/history.c", "src/platform.c", "src/editor.c", "-o", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness"]
+Compile exit: 0
+Harness SHA256: be80306871914f75603a6f15bb1e540a4a281a6fa6a83157bfc67f52aef2d80f
+
+Case selected
+Environment overrides: {"LIKEEDIT_HISTORY_GUI_SCRIPT": "/workspace/scratch/94f46aa1ead7/history-gui-runtime/test helper ; quoted.py", "LIKEEDIT_HISTORY_GUI_PYTHON": "/usr/bin/python3", "HISTORY_REAL_HELPER": "/workspace/scratch/94f46aa1ead7/LikeEdit-Diff-1.3.0/ui/history_window.py", "HISTORY_TEST_REPLY": "selected", "TMPDIR": "/workspace/scratch/94f46aa1ead7/history-gui-runtime"}
+Argv: ["/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/name with $dollar\nand space.c", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/duplicate main.c"]
+Exit: 0
+stdout: '1 1 \n'
+stderr: ''
+PASS; private snapshot permission0600 verified by helper, snapshot removed after response.
+
+Case cancel
+Environment overrides: {"LIKEEDIT_HISTORY_GUI_SCRIPT": "/workspace/scratch/94f46aa1ead7/history-gui-runtime/test helper ; quoted.py", "LIKEEDIT_HISTORY_GUI_PYTHON": "/usr/bin/python3", "HISTORY_REAL_HELPER": "/workspace/scratch/94f46aa1ead7/LikeEdit-Diff-1.3.0/ui/history_window.py", "HISTORY_TEST_REPLY": "cancel", "TMPDIR": "/workspace/scratch/94f46aa1ead7/history-gui-runtime"}
+Argv: ["/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/name with $dollar\nand space.c", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/duplicate main.c"]
+Exit: 0
+stdout: '0 18446744073709551615 \n'
+stderr: ''
+PASS; private snapshot permission0600 verified by helper, snapshot removed after response.
+
+Case range
+Environment overrides: {"LIKEEDIT_HISTORY_GUI_SCRIPT": "/workspace/scratch/94f46aa1ead7/history-gui-runtime/test helper ; quoted.py", "LIKEEDIT_HISTORY_GUI_PYTHON": "/usr/bin/python3", "HISTORY_REAL_HELPER": "/workspace/scratch/94f46aa1ead7/LikeEdit-Diff-1.3.0/ui/history_window.py", "HISTORY_TEST_REPLY": "range", "TMPDIR": "/workspace/scratch/94f46aa1ead7/history-gui-runtime"}
+Argv: ["/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/name with $dollar\nand space.c", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/duplicate main.c"]
+Exit: 0
+stdout: '-1 18446744073709551615 History GUI selection is outside the snapshot\n'
+stderr: ''
+PASS; private snapshot permission0600 verified by helper, snapshot removed after response.
+
+Case short
+Environment overrides: {"LIKEEDIT_HISTORY_GUI_SCRIPT": "/workspace/scratch/94f46aa1ead7/history-gui-runtime/test helper ; quoted.py", "LIKEEDIT_HISTORY_GUI_PYTHON": "/usr/bin/python3", "HISTORY_REAL_HELPER": "/workspace/scratch/94f46aa1ead7/LikeEdit-Diff-1.3.0/ui/history_window.py", "HISTORY_TEST_REPLY": "short", "TMPDIR": "/workspace/scratch/94f46aa1ead7/history-gui-runtime"}
+Argv: ["/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/name with $dollar\nand space.c", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/duplicate main.c"]
+Exit: 0
+stdout: '-1 18446744073709551615 History GUI returned an invalid selection response\n'
+stderr: ''
+PASS; private snapshot permission0600 verified by helper, snapshot removed after response.
+
+Case extra
+Environment overrides: {"LIKEEDIT_HISTORY_GUI_SCRIPT": "/workspace/scratch/94f46aa1ead7/history-gui-runtime/test helper ; quoted.py", "LIKEEDIT_HISTORY_GUI_PYTHON": "/usr/bin/python3", "HISTORY_REAL_HELPER": "/workspace/scratch/94f46aa1ead7/LikeEdit-Diff-1.3.0/ui/history_window.py", "HISTORY_TEST_REPLY": "extra", "TMPDIR": "/workspace/scratch/94f46aa1ead7/history-gui-runtime"}
+Argv: ["/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/name with $dollar\nand space.c", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/duplicate main.c"]
+Exit: 0
+stdout: '-1 18446744073709551615 History GUI returned an invalid selection response\n'
+stderr: ''
+PASS; private snapshot permission0600 verified by helper, snapshot removed after response.
+
+Case noise
+Environment overrides: {"LIKEEDIT_HISTORY_GUI_SCRIPT": "/workspace/scratch/94f46aa1ead7/history-gui-runtime/test helper ; quoted.py", "LIKEEDIT_HISTORY_GUI_PYTHON": "/usr/bin/python3", "HISTORY_REAL_HELPER": "/workspace/scratch/94f46aa1ead7/LikeEdit-Diff-1.3.0/ui/history_window.py", "HISTORY_TEST_REPLY": "noise", "TMPDIR": "/workspace/scratch/94f46aa1ead7/history-gui-runtime"}
+Argv: ["/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/name with $dollar\nand space.c", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/duplicate main.c"]
+Exit: 0
+stdout: '1 0 \n'
+stderr: ''
+PASS; private snapshot permission0600 verified by helper, snapshot removed after response.
+
+Case failure
+Environment overrides: {"LIKEEDIT_HISTORY_GUI_SCRIPT": "/workspace/scratch/94f46aa1ead7/history-gui-runtime/test helper ; quoted.py", "LIKEEDIT_HISTORY_GUI_PYTHON": "/usr/bin/python3", "HISTORY_REAL_HELPER": "/workspace/scratch/94f46aa1ead7/LikeEdit-Diff-1.3.0/ui/history_window.py", "HISTORY_TEST_REPLY": "failure", "TMPDIR": "/workspace/scratch/94f46aa1ead7/history-gui-runtime"}
+Argv: ["/workspace/scratch/94f46aa1ead7/history-gui-runtime/ipc_harness", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/name with $dollar\nand space.c", "/workspace/scratch/94f46aa1ead7/history-gui-runtime/duplicate main.c"]
+Exit: 0
+stdout: '-1 18446744073709551615 History GUI unavailable: expected failure \n'
+stderr: ''
+PASS; private snapshot permission0600 verified by helper, snapshot removed after response.
+
+PASS: 7 of7 bridge cases. Large stderr was drained without blocking; malformed/out-of-range responses rejected.
+Script path contained spaces and a semicolon; a file pathname contained spaces, dollar sign and newline. No filename was shell-executed or parsed as a response.
+
+Argv: ["/usr/bin/python3", "tests/test_history_gui.py", "--headless"]
+Exit: 0
+test_checksum_damage (__main__.SnapshotTests.test_checksum_damage) ... ok
+test_control_characters_are_displayed_without_changing_identity (__main__.SnapshotTests.test_control_characters_are_displayed_without_changing_identity) ... ok
+test_count_and_payload_limits (__main__.SnapshotTests.test_count_and_payload_limits) ... ok
+test_duplicate_paths_are_rejected (__main__.SnapshotTests.test_duplicate_paths_are_rejected) ... ok
+test_empty_snapshot (__main__.SnapshotTests.test_empty_snapshot) ... ok
+test_fifo_is_rejected_without_waiting_for_a_writer (__main__.SnapshotTests.test_fifo_is_rejected_without_waiting_for_a_writer) ... ok
+test_format_version_and_magic (__main__.SnapshotTests.test_format_version_and_magic) ... ok
+test_full_8192_entry_snapshot (__main__.SnapshotTests.test_full_8192_entry_snapshot) ... ok
+test_linked_snapshot_is_rejected (__main__.SnapshotTests.test_linked_snapshot_is_rejected) ... ok
+test_reject_relative_nul_invalid_utf8_empty_and_long_path (__main__.SnapshotTests.test_reject_relative_nul_invalid_utf8_empty_and_long_path) ... ok
+test_short_truncated_and_extra_data (__main__.SnapshotTests.test_short_truncated_and_extra_data) ... ok
+test_stale_paths_are_retained (__main__.SnapshotTests.test_stale_paths_are_retained) ... ok
+test_utf8_paths_and_original_mru_order (__main__.SnapshotTests.test_utf8_paths_and_original_mru_order) ... ok
+test_duplicate_basenames_select_the_original_full_path (__main__.SelectionTests.test_duplicate_basenames_select_the_original_full_path) ... ok
+test_filtering_8192_records_keeps_last_original_index (__main__.SelectionTests.test_filtering_8192_records_keeps_last_original_index) ... ok
+test_invalid_item_ids_are_never_filename_or_row_parsed (__main__.SelectionTests.test_invalid_item_ids_are_never_filename_or_row_parsed) ... ok
+test_model_is_bounded_and_copies_input_sequence (__main__.SelectionTests.test_model_is_bounded_and_copies_input_sequence) ... ok
+test_unicode_casefold_and_no_matches (__main__.SelectionTests.test_unicode_casefold_and_no_matches) ... ok
+test_bad_arguments_do_not_write_protocol_bytes (__main__.HelperProcessTests.test_bad_arguments_do_not_write_protocol_bytes) ... ok
+test_corrupt_snapshot_fails_before_opening_a_window (__main__.HelperProcessTests.test_corrupt_snapshot_fails_before_opening_a_window) ... ok
+test_missing_display_has_clear_error_and_no_partial_response (__main__.HelperProcessTests.test_missing_display_has_clear_error_and_no_partial_response) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.307s
+
+OK
+
+Argv: ["/usr/bin/python3", "tests/test_history_gui.py", "--require-display"]
+Exit: 77
+setUpClass (__main__.RealWindowTests) ... skipped 'Real GUI interaction unexecuted: Tk/display unavailable (no display name and no $DISPLAY environment variable)'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.010s
+
+OK (skipped=1)
+
+Final qualification: 21 headless GUI parser/model/process tests PASS. Display-backed GUI interaction is SKIPPED (exit77), not passed.

@@ -1,0 +1,63 @@
+$ /workspace/scratch/94f46aa1ead7/tool-deps/cmake/data/bin/cmake --build /workspace/scratch/94f46aa1ead7/history-release --parallel 2
+[  4%] Building C object CMakeFiles/LikeEditCore.dir/src/editor.c.o
+[  9%] Building C object CMakeFiles/LikeEditCore.dir/src/syntax.c.o
+[ 14%] Building C object CMakeFiles/LikeEditCore.dir/src/platform.c.o
+[ 19%] Building C object CMakeFiles/LikeEditCore.dir/src/history.c.o
+[ 23%] Linking C static library libLikeEditCore.a
+[ 23%] Built target LikeEditCore
+[ 28%] Building C object CMakeFiles/LikeEditDiff.dir/src/diff.c.o
+[ 33%] Building C object CMakeFiles/LikeEditDiff.dir/src/diff_dir.c.o
+[ 38%] Linking C static library libLikeEditDiff.a
+[ 38%] Built target LikeEditDiff
+[ 42%] Building C object CMakeFiles/LikeEdit.dir/src/main.c.o
+[ 47%] Building C object CMakeFiles/LikeEditCoreTests.dir/tests/test_core.c.o
+[ 52%] Linking C executable LikeEditCoreTests
+[ 52%] Built target LikeEditCoreTests
+[ 57%] Building C object CMakeFiles/LikeEditDiffTests.dir/tests/test_diff.c.o
+[ 61%] Linking C executable LikeEditDiffTests
+[ 61%] Built target LikeEditDiffTests
+[ 66%] Building C object CMakeFiles/LikeEditDiffDirTests.dir/tests/test_diff_dir.c.o
+[ 71%] Linking C executable LikeEditDiffDirTests
+[ 71%] Built target LikeEditDiffDirTests
+[ 76%] Building C object CMakeFiles/LikeEditHistoryTests.dir/tests/test_history.c.o
+[ 80%] Building C object CMakeFiles/LikeEdit.dir/src/diff_ui.c.o
+[ 85%] Linking C executable LikeEditHistoryTests
+[ 85%] Built target LikeEditHistoryTests
+[ 90%] Building C object CMakeFiles/LikeEdit.dir/src/history_window.c.o
+[ 95%] Building C object CMakeFiles/LikeEdit.dir/src/compat_conio.c.o
+[100%] Linking C executable likeedit
+[100%] Built target LikeEdit
+[100%] Built target LikeEditHistoryHelper
+
+EXIT 0
+$ /workspace/scratch/94f46aa1ead7/tool-deps/cmake/data/bin/ctest --test-dir /workspace/scratch/94f46aa1ead7/history-release --output-on-failure
+Test project /workspace/scratch/94f46aa1ead7/history-release
+      Start  1: core
+ 1/10 Test  #1: core .............................   Passed    0.00 sec
+      Start  2: diff
+ 2/10 Test  #2: diff .............................   Passed    0.18 sec
+      Start  3: diff_dir
+ 3/10 Test  #3: diff_dir .........................   Passed    0.00 sec
+      Start  4: history
+ 4/10 Test  #4: history ..........................   Passed    0.95 sec
+      Start  5: cli
+ 5/10 Test  #5: cli ..............................   Passed    0.61 sec
+      Start  6: history_gui_model
+ 6/10 Test  #6: history_gui_model ................   Passed    0.51 sec
+      Start  7: history_gui_interaction
+ 7/10 Test  #7: history_gui_interaction ..........***Skipped   0.14 sec
+      Start  8: terminal_editor
+ 8/10 Test  #8: terminal_editor ..................   Passed    5.56 sec
+      Start  9: terminal_diff
+ 9/10 Test  #9: terminal_diff ....................   Passed    4.19 sec
+      Start 10: terminal_history
+10/10 Test #10: terminal_history .................   Passed    5.92 sec
+
+100% tests passed out of 10
+
+Total Test time (real) =  18.06 sec
+
+The following tests did not run:
+	  7 - history_gui_interaction (Skipped)
+
+EXIT 0

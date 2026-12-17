@@ -1,0 +1,62 @@
+LikeEdit 1.3.0 Windows x64 cross-build qualification
+UTC timestamp: 2026-12-14T11:08:21.088161+00:00
+Host: Linux. Native Windows execution and native GUI interaction were NOT performed.
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig version
+0.17.1
+Exit code: 0
+Compiler: Zig 0.17.1 / MinGW Windows x64 target
+Resource input LikeEdit.rc: 1 24 "LikeEdit.manifest"
+Manifest SHA256: 67fc7e4f8aba00ad8cadcb46972bcf8e37bc107c651c16f3b0618c218a9d39c3
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig rc /fo LikeEdit.res LikeEdit.rc
+Exit code: 0
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig cc -target x86_64-windows-gnu -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude src/main.c src/diff_ui.c src/history_window.c src/compat_win32.c src/editor.c src/syntax.c src/platform.c src/history.c src/diff.c src/diff_dir.c /workspace/scratch/94f46aa1ead7/history-windows/LikeEdit.res -lshell32 -ladvapi32 -lcomctl32 -luser32 -lgdi32 -o /workspace/scratch/94f46aa1ead7/history-windows/likeedit.exe
+src/compat_win32.c:18:24: error: redefinition of 'mouse_event' as different kind of symbol
+   18 | static ConioMouseEvent mouse_event;
+      |                        ^
+/workspace/scratch/94f46aa1ead7/tool-deps/ziglang/lib/libc/include/any-windows-any/winuser.h:2734:26: note: previous definition is here
+ 2734 |   WINUSERAPI VOID WINAPI mouse_event(DWORD dwFlags,DWORD dx,DWORD dy,DWORD dwData,ULONG_PTR dwExtraInfo);
+      |                          ^
+src/compat_win32.c:61:77: error: invalid application of 'sizeof' to a function type [-Werror,-Wpointer-arith]
+   61 |     repeat_left=0;pending_high=0;last_buttons=0;memset(&mouse_event,0,sizeof(mouse_event));
+      |                                                                             ^~~~~~~~~~~~~
+src/compat_win32.c:61:56: error: passing 'void (*)(DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (*)(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') to parameter of type 'void *' converts between void pointer and function pointer [-Werror,-Wpedantic]
+   61 |     repeat_left=0;pending_high=0;last_buttons=0;memset(&mouse_event,0,sizeof(mouse_event));
+      |                                                        ^~~~~~~~~~~~
+/workspace/scratch/94f46aa1ead7/tool-deps/ziglang/lib/libc/include/any-windows-any/corecrt_memory.h:43:31: note: passing argument to parameter '_Dst' here
+   43 |   void * __cdecl memset(void *_Dst,int _Val,size_t _Size);
+      |                               ^
+src/compat_win32.c:132:11: error: assigning to 'ConioMouseEvent' from incompatible type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)')
+  132 |     *event=mouse_event;return 0;
+      |           ^~~~~~~~~~~~
+src/compat_win32.c:138:16: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  138 |     mouse_event.x=mouse->dwMousePosition.X-info.srWindow.Left+1;
+      |     ~~~~~~~~~~~^~
+src/compat_win32.c:139:16: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  139 |     mouse_event.y=mouse->dwMousePosition.Y-info.srWindow.Top+1;
+      |     ~~~~~~~~~~~^~
+src/compat_win32.c:140:16: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  140 |     mouse_event.clicks=mouse->dwEventFlags==DOUBLE_CLICK?2:1;
+      |     ~~~~~~~~~~~^~~~~~~
+src/compat_win32.c:141:16: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  141 |     mouse_event.released=0;
+      |     ~~~~~~~~~~~^~~~~~~~~
+src/compat_win32.c:145:20: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  145 |         mouse_event.button=delta>0?4:5;return 1;
+      |         ~~~~~~~~~~~^~~~~~~
+src/compat_win32.c:149:16: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  149 |     mouse_event.released=buttons==0;last_buttons=buttons;
+      |     ~~~~~~~~~~~^~~~~~~~~
+src/compat_win32.c:150:55: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  150 |     if(active&FROM_LEFT_1ST_BUTTON_PRESSED)mouse_event.button=1;
+      |                                            ~~~~~~~~~~~^~~~~~~
+src/compat_win32.c:151:60: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  151 |     else if(active&FROM_LEFT_2ND_BUTTON_PRESSED)mouse_event.button=2;
+      |                                                 ~~~~~~~~~~~^~~~~~~
+src/compat_win32.c:152:56: error: member reference base type 'void (DWORD, DWORD, DWORD, DWORD, ULONG_PTR) __attribute__((stdcall))' (aka 'void (unsigned long, unsigned long, unsigned long, unsigned long, unsigned long long)') is not a structure or union
+  152 |     else if(active&RIGHTMOST_BUTTON_PRESSED)mouse_event.button=3;
+      |                                             ~~~~~~~~~~~^~~~~~~
+13 errors generated.
+Exit code: 1

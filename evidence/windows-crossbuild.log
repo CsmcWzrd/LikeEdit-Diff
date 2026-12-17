@@ -1,0 +1,168 @@
+LikeEdit 1.3.0 Windows x64 cross-build qualification
+UTC timestamp: 2026-12-14T11:09:04.503102+00:00
+Host: Linux. Native Windows execution and native GUI interaction were NOT performed.
+Initial compile caught a native state variable named mouse_event conflicting with the Win32 API. Root renamed it latest_mouse_event; initial diagnostic retained separately.
+Compiled source/header SHA256 values:
+10c1f6cb69a561bcfe394b19a15b71c497b54ed34022b907e7f8ef5e153ef850  include/compat_conio.h
+fbb49e6040aef10f39162cbb124f59aca7d39d342e28352401b33e102b167cd4  include/diff.h
+5108b6444148afef385c0a964474deeede23b3b75e6eb3e709e66f36ff20725d  include/diff_dir.h
+b3cc7797c4fd568d4af99cf5ea49e68ef87ff65f7ca6c72b726a15a539d98203  include/diff_ui.h
+e514eaa0387f66ea45b4e02d4ec5a79a192b7aaa9b31fb4413bec5d13d363397  include/editor.h
+c78c0c0701246eb49b9016200d20f0d761a19454d67adb7f781f497ff5fd1bde  include/history.h
+eb979295fdf7a7b6a095e1020da665352c4b9705c3734acda08c1bec631c4128  include/history_window.h
+f0ee97cb1a0a23b736a3e2dd14dc2f812440e981b46164907c93aaeb82f346e6  include/platform.h
+909a214f38e84214917838312a08af83c29b23eca7c2d4e5ea17094b5ffc5025  src/compat_conio.c
+0acccec35913779ee54e4e9fdcd210c605a7cbfaa7545ad8ea89b659d1353877  src/compat_ncurses.c
+6ebfb53a7fffdcf322174dc9883b4900425af87e406c066c29f8c992176f72e2  src/compat_win32.c
+a2dfa498cb6b14ea45e8551663172ba3df006084ed081b77992b5b58bea2a7c1  src/diff.c
+fee95be13ac594efe92470b568bdb74a7e00dc73d1e786d51422e5f9aea7ee6f  src/diff_dir.c
+f1d6bafc31ad5a3e0805be40618543b5f12aeef31b9100c3d631e8033b7a1f59  src/diff_ui.c
+17f55ad09b322200dd562f04df1e97d943e9b75af22ed7e2ca0d84b4b2a18b56  src/editor.c
+ad0b87405637221e7e8cb01631a78434fa3d9b5252967f7f43e93bc14d913c70  src/history.c
+f26d443249fa3a650f35ab3ad36b1536fe29506bf600f269f47478cdedf939a5  src/history_window.c
+a7168dcd9beb6e67de3c87b7225b1fde86742682f49108ccc273bec661530688  src/main.c
+3e56415c831ce43bd67bc089e8c856b6c05b7ea4ef313f370c98bb3cfd7a7b1d  src/platform.c
+d1a052a9ff20499cb1f7c8373fb4dbe063d7a5e5e72c43930803cf8e5b62ee4c  src/syntax.c
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig version
+0.17.1
+Exit code: 0
+Compiler: Zig 0.17.1 / MinGW Windows x64 target
+Resource input LikeEdit.rc: 1 24 "LikeEdit.manifest"
+Manifest SHA256: 67fc7e4f8aba00ad8cadcb46972bcf8e37bc107c651c16f3b0618c218a9d39c3
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig rc /fo LikeEdit.res LikeEdit.rc
+Exit code: 0
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig cc -target x86_64-windows-gnu -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude src/main.c src/diff_ui.c src/history_window.c src/compat_win32.c src/editor.c src/syntax.c src/platform.c src/history.c src/diff.c src/diff_dir.c /workspace/scratch/94f46aa1ead7/history-windows/LikeEdit.res -lshell32 -ladvapi32 -lcomctl32 -luser32 -lgdi32 -o /workspace/scratch/94f46aa1ead7/history-windows/likeedit.exe
+Exit code: 0
+PASS strict compile/link: likeedit.exe; 375296 bytes; SHA256 ee005cb15d7d00741466057bed44ae68419273f1e886828d02e2a3871b663e76
+
+$ file /workspace/scratch/94f46aa1ead7/history-windows/likeedit.exe
+/workspace/scratch/94f46aa1ead7/history-windows/likeedit.exe: PE32+ executable for MS Windows 6.00 (console), x86-64, 8 sections
+Exit code: 0
+$ objdump -p /workspace/scratch/94f46aa1ead7/history-windows/likeedit.exe (import names extracted)
+Imported DLLs:
+SHELL32.dll
+ADVAPI32.dll
+COMCTL32.dll
+USER32.dll
+GDI32.dll
+api-ms-win-crt-environment-l1-1-0.dll
+api-ms-win-crt-filesystem-l1-1-0.dll
+api-ms-win-crt-heap-l1-1-0.dll
+api-ms-win-crt-locale-l1-1-0.dll
+api-ms-win-crt-math-l1-1-0.dll
+api-ms-win-crt-private-l1-1-0.dll
+api-ms-win-crt-runtime-l1-1-0.dll
+api-ms-win-crt-stdio-l1-1-0.dll
+api-ms-win-crt-string-l1-1-0.dll
+api-ms-win-crt-time-l1-1-0.dll
+api-ms-win-crt-utility-l1-1-0.dll
+KERNEL32.dll
+api-ms-win-crt-convert-l1-1-0.dll
+PASS PE resource verification: RT_MANIFEST(24), ID1, language0x0409, 1110 bytes.
+Manifest includes version1.3.0.0, Common Controls v6, longPathAware, asInvoker.
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig cc -target x86_64-windows-gnu -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude tests/test_core.c src/editor.c src/syntax.c src/platform.c src/history.c src/diff.c src/diff_dir.c -lshell32 -ladvapi32 -lcomctl32 -luser32 -lgdi32 -o /workspace/scratch/94f46aa1ead7/history-windows/LikeEditCoreTests.exe
+Exit code: 0
+PASS strict compile/link: LikeEditCoreTests.exe; 330240 bytes; SHA256 586ed7925c6d10ee69b4a597afbbc3b1878dbb1f41e51e85a5f13629e75d61b7
+
+$ file /workspace/scratch/94f46aa1ead7/history-windows/LikeEditCoreTests.exe
+/workspace/scratch/94f46aa1ead7/history-windows/LikeEditCoreTests.exe: PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections
+Exit code: 0
+$ objdump -p /workspace/scratch/94f46aa1ead7/history-windows/LikeEditCoreTests.exe (import names extracted)
+Imported DLLs:
+SHELL32.dll
+ADVAPI32.dll
+api-ms-win-crt-environment-l1-1-0.dll
+api-ms-win-crt-filesystem-l1-1-0.dll
+api-ms-win-crt-heap-l1-1-0.dll
+api-ms-win-crt-locale-l1-1-0.dll
+api-ms-win-crt-math-l1-1-0.dll
+api-ms-win-crt-private-l1-1-0.dll
+api-ms-win-crt-runtime-l1-1-0.dll
+api-ms-win-crt-stdio-l1-1-0.dll
+api-ms-win-crt-string-l1-1-0.dll
+api-ms-win-crt-time-l1-1-0.dll
+api-ms-win-crt-utility-l1-1-0.dll
+KERNEL32.dll
+api-ms-win-crt-convert-l1-1-0.dll
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig cc -target x86_64-windows-gnu -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude tests/test_diff.c src/editor.c src/syntax.c src/platform.c src/history.c src/diff.c src/diff_dir.c -lshell32 -ladvapi32 -lcomctl32 -luser32 -lgdi32 -o /workspace/scratch/94f46aa1ead7/history-windows/LikeEditDiffTests.exe
+Exit code: 0
+PASS strict compile/link: LikeEditDiffTests.exe; 335360 bytes; SHA256 ffb35d7687d75b92eb622180d983c90abbc835ccd9b0b3240a11fc95461d333f
+
+$ file /workspace/scratch/94f46aa1ead7/history-windows/LikeEditDiffTests.exe
+/workspace/scratch/94f46aa1ead7/history-windows/LikeEditDiffTests.exe: PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections
+Exit code: 0
+$ objdump -p /workspace/scratch/94f46aa1ead7/history-windows/LikeEditDiffTests.exe (import names extracted)
+Imported DLLs:
+SHELL32.dll
+ADVAPI32.dll
+api-ms-win-crt-environment-l1-1-0.dll
+api-ms-win-crt-filesystem-l1-1-0.dll
+api-ms-win-crt-heap-l1-1-0.dll
+api-ms-win-crt-locale-l1-1-0.dll
+api-ms-win-crt-math-l1-1-0.dll
+api-ms-win-crt-private-l1-1-0.dll
+api-ms-win-crt-runtime-l1-1-0.dll
+api-ms-win-crt-stdio-l1-1-0.dll
+api-ms-win-crt-string-l1-1-0.dll
+api-ms-win-crt-time-l1-1-0.dll
+api-ms-win-crt-utility-l1-1-0.dll
+KERNEL32.dll
+api-ms-win-crt-convert-l1-1-0.dll
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig cc -target x86_64-windows-gnu -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude tests/test_diff_dir.c src/editor.c src/syntax.c src/platform.c src/history.c src/diff.c src/diff_dir.c -lshell32 -ladvapi32 -lcomctl32 -luser32 -lgdi32 -o /workspace/scratch/94f46aa1ead7/history-windows/LikeEditDiffDirTests.exe
+Exit code: 0
+PASS strict compile/link: LikeEditDiffDirTests.exe; 327168 bytes; SHA256 2e320c54fdd288505fcaa39757d1b1719c90e7283abf793df88334e0f6430c18
+
+$ file /workspace/scratch/94f46aa1ead7/history-windows/LikeEditDiffDirTests.exe
+/workspace/scratch/94f46aa1ead7/history-windows/LikeEditDiffDirTests.exe: PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections
+Exit code: 0
+$ objdump -p /workspace/scratch/94f46aa1ead7/history-windows/LikeEditDiffDirTests.exe (import names extracted)
+Imported DLLs:
+SHELL32.dll
+ADVAPI32.dll
+api-ms-win-crt-environment-l1-1-0.dll
+api-ms-win-crt-filesystem-l1-1-0.dll
+api-ms-win-crt-heap-l1-1-0.dll
+api-ms-win-crt-locale-l1-1-0.dll
+api-ms-win-crt-math-l1-1-0.dll
+api-ms-win-crt-private-l1-1-0.dll
+api-ms-win-crt-runtime-l1-1-0.dll
+api-ms-win-crt-stdio-l1-1-0.dll
+api-ms-win-crt-string-l1-1-0.dll
+api-ms-win-crt-time-l1-1-0.dll
+api-ms-win-crt-utility-l1-1-0.dll
+KERNEL32.dll
+api-ms-win-crt-convert-l1-1-0.dll
+
+$ /workspace/scratch/94f46aa1ead7/tool-deps/ziglang/zig cc -target x86_64-windows-gnu -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -Iinclude tests/test_history.c src/editor.c src/syntax.c src/platform.c src/history.c src/diff.c src/diff_dir.c -lshell32 -ladvapi32 -lcomctl32 -luser32 -lgdi32 -o /workspace/scratch/94f46aa1ead7/history-windows/LikeEditHistoryTests.exe
+Exit code: 0
+PASS strict compile/link: LikeEditHistoryTests.exe; 334848 bytes; SHA256 a671142163753d9cb5c8579336fbc7c97b3d6f084ba89f831c88a98ad32cf28e
+
+$ file /workspace/scratch/94f46aa1ead7/history-windows/LikeEditHistoryTests.exe
+/workspace/scratch/94f46aa1ead7/history-windows/LikeEditHistoryTests.exe: PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections
+Exit code: 0
+$ objdump -p /workspace/scratch/94f46aa1ead7/history-windows/LikeEditHistoryTests.exe (import names extracted)
+Imported DLLs:
+SHELL32.dll
+ADVAPI32.dll
+api-ms-win-crt-environment-l1-1-0.dll
+api-ms-win-crt-filesystem-l1-1-0.dll
+api-ms-win-crt-heap-l1-1-0.dll
+api-ms-win-crt-locale-l1-1-0.dll
+api-ms-win-crt-math-l1-1-0.dll
+api-ms-win-crt-private-l1-1-0.dll
+api-ms-win-crt-runtime-l1-1-0.dll
+api-ms-win-crt-stdio-l1-1-0.dll
+api-ms-win-crt-string-l1-1-0.dll
+api-ms-win-crt-time-l1-1-0.dll
+api-ms-win-crt-utility-l1-1-0.dll
+KERNEL32.dll
+api-ms-win-crt-convert-l1-1-0.dll
+
+Qualification boundary: these five PE executables were compiled/linked and inspected only.
+No Windows executable or Windows-native GUI test was run on the Linux host.
